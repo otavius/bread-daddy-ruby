@@ -1,0 +1,4 @@
+<p>Hi <%= @user.name %></p>
+<p>Welcome to Little Crumb Bakery! Please confirm your email address:</p>
+<p><%= link_to "Confirm my email", confirm_email_url(@token)%></p>
+<p>This link expires in 24 hours. If you didn't sign up, you can ignore this email.</p>

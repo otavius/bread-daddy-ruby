@@ -1,0 +1,16 @@
+<h1>Little Crumb Bakery</h1>
+<p class="subtitle">Small-batch baking, made to order. Pre-order below.</p>
+
+<% if @products.empty? %>
+    <p>The menu is being updated. Check back soon!</p>
+<% else %>
+    <div class="menu-grid">
+        <% @products.each do |product| %>
+        <div class="menu-item">
+            <h3><%= product.name %></h3>
+            <p><%= product.description %></p>
+            <strong><%= number_to_currency(product.price) %></strong>
+        </div>
+        <%end%>
+    </div>
+<%end%>

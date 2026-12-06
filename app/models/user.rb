@@ -3,6 +3,7 @@ class User < ApplicationRecord
   validates :password, length: { minimum: 8 }, allow_nil: true
   has_secure_password
   has_many :sessions, dependent: :destroy
+  has_many :orders, dependent: :restrict_with_error
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 

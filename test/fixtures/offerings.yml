@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  bake_day: one
+  product: one
+  capacity: 1
+
+two:
+  bake_day: two
+  product: two
+  capacity: 1

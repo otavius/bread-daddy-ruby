@@ -66,6 +66,6 @@ class ProductsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def product_params
-      params.expect(product: [ :name, :description, :price_cents, :active ])
+      params.expect(product: [ :name, :description, :price_cents, :active, :default_capacity ])
     end
 end

@@ -10,7 +10,49 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_153915) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_193130) do
+  create_table "bake_days", force: :cascade do |t|
+    t.date "date", null: false
+    t.datetime "cutoff_at"
+    t.boolean "open", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["date"], name: "index_bake_days_on_date", unique: true
+  end
+
+  create_table "offerings", force: :cascade do |t|
+    t.integer "bake_day_id", null: false
+    t.integer "product_id", null: false
+    t.integer "capacity", default: 1, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["bake_day_id", "product_id"], name: "index_offerings_on_bake_day_id_and_product_id", unique: true
+    t.index ["bake_day_id"], name: "index_offerings_on_bake_day_id"
+    t.index ["product_id"], name: "index_offerings_on_product_id"
+  end
+
+  create_table "order_items", force: :cascade do |t|
+    t.integer "order_id", null: false
+    t.integer "product_id", null: false
+    t.integer "quantity", default: 1, null: false
+    t.integer "unit_price_cents", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_id"], name: "index_order_items_on_order_id"
+    t.index ["product_id"], name: "index_order_items_on_product_id"
+  end
+
+  create_table "orders", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "bake_day_id", null: false
+    t.integer "status", default: 0, null: false
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["bake_day_id"], name: "index_orders_on_bake_day_id"
+    t.index ["user_id"], name: "index_orders_on_user_id"
+  end
+
   create_table "products", force: :cascade do |t|
     t.string "name", null: false
     t.text "description"
@@ -18,6 +60,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_153915) do
     t.boolean "active", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "default_capacity", default: 10, null: false
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -41,5 +84,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_153915) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  add_foreign_key "offerings", "bake_days"
+  add_foreign_key "offerings", "products"
+  add_foreign_key "order_items", "orders"
+  add_foreign_key "order_items", "products"
+  add_foreign_key "orders", "bake_days"
+  add_foreign_key "orders", "users"
   add_foreign_key "sessions", "users"
 end
